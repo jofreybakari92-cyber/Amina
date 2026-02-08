@@ -32,33 +32,8 @@
     <!-- Sparkles -->
     <div class="sparkles" id="sparkles"></div>
 
-    <!-- Login Screen -->
-    <div id="loginScreen" class="login-screen">
-        <div class="login-card">
-            <div class="login-logo">💕</div>
-            <h1>Welcome to Amina Paradise</h1>
-            <p>Your personal love companion</p>
-            
-            <div id="pinForm" class="pin-form">
-                <p>Enter your PIN</p>
-                <div class="pin-inputs">
-                    <input type="password" maxlength="1" class="pin-digit" id="pin1">
-                    <input type="password" maxlength="1" class="pin-digit" id="pin2">
-                    <input type="password" maxlength="1" class="pin-digit" id="pin3">
-                    <input type="password" maxlength="1" class="pin-digit" id="pin4">
-                </div>
-                <button class="btn" onclick="verifyPIN()">Enter 💕</button>
-                <p class="login-hint">Default PIN: 1234</p>
-            </div>
-            
-            <div id="biometricBtn" style="display: none;">
-                <button class="btn" onclick="biometricLogin()">🔐 Unlock with Face ID</button>
-            </div>
-        </div>
-    </div>
-
     <!-- Main App -->
-    <div id="mainApp" style="display: none;">
+    <div id="mainApp">
         <!-- Navigation -->
         <nav class="nav-bar">
             <div class="nav-content">
@@ -334,9 +309,7 @@
                     <button class="btn btn-outline" onclick="cancelAddMemory()">Cancel</button>
                 </div>
                 
-                <div class="memory-grid" id="memoriesGrid">
-                    <!-- Memories will be loaded here -->
-                </div>
+                <div class="memory-grid" id="memoriesGrid"></div>
                 
                 <div class="card" id="noMemories" style="text-align: center;">
                     <p style="color: #ffd1dc;">No memories yet! Start creating beautiful moments together 💕</p>
@@ -349,9 +322,7 @@
             <div class="page-content">
                 <h1 style="text-align: center; color: #ff6b9d; margin-bottom: 20px;">⏳ Our Journey Together</h1>
                 
-                <div class="timeline-container" id="timelineContainer">
-                    <!-- Timeline will be rendered here -->
-                </div>
+                <div class="timeline-container" id="timelineContainer"></div>
             </div>
         </div>
 
@@ -462,9 +433,7 @@
                         <button class="btn" onclick="savePrayer()">Send Prayer 🙏</button>
                     </div>
                     
-                    <div id="prayersList" class="prayers-list">
-                        <!-- Prayers will be listed here -->
-                    </div>
+                    <div id="prayersList" class="prayers-list"></div>
                 </div>
                 
                 <div id="gratitudeTab" class="prayer-tab-content" style="display: none;">
@@ -474,9 +443,7 @@
                         <button class="btn" onclick="saveGratitudeEntry()">Save Gratitude 💕</button>
                     </div>
                     
-                    <div id="gratitudeList" class="gratitude-list">
-                        <!-- Gratitude entries will be listed here -->
-                    </div>
+                    <div id="gratitudeList" class="gratitude-list"></div>
                 </div>
                 
                 <div id="reflectionsTab" class="prayer-tab-content" style="display: none;">
@@ -486,9 +453,7 @@
                         <button class="btn" onclick="saveReflection()">Save Reflection 🌟</button>
                     </div>
                     
-                    <div id="reflectionsList" class="reflections-list">
-                        <!-- Reflections will be listed here -->
-                    </div>
+                    <div id="reflectionsList" class="reflections-list"></div>
                 </div>
             </div>
         </div>
@@ -519,9 +484,7 @@
                     <button class="category-btn" onclick="filterWishes('completed')">Completed</button>
                 </div>
                 
-                <div id="wishesList" class="wishes-list">
-                    <!-- Wishes will be listed here -->
-                </div>
+                <div id="wishesList" class="wishes-list"></div>
             </div>
         </div>
 
@@ -532,7 +495,7 @@
                 
                 <div class="card vault-intro">
                     <p>🔒 Your private space for storing precious memories, notes, and confessions.</p>
-                    <p style="color: #81c784;">Protected with Face ID / PIN</p>
+                    <p style="color: #81c784;">PIN Protected: 1234</p>
                 </div>
                 
                 <div id="vaultLocked" class="vault-locked">
@@ -543,8 +506,6 @@
                 <div id="vaultUnlocked" class="vault-unlocked" style="display: none;">
                     <div class="vault-tabs">
                         <button class="vault-tab active" onclick="showVaultTab('notes')">📝 Notes</button>
-                        <button class="vault-tab" onclick="showVaultTab('voice')">🎤 Voice</button>
-                        <button class="vault-tab" onclick="showVaultTab('photos')">📸 Photos</button>
                         <button class="vault-tab" onclick="showVaultTab('confessions')">💕 Confessions</button>
                     </div>
                     
@@ -554,17 +515,6 @@
                             <button class="btn btn-small" onclick="saveVaultNote()">Save Note 🔒</button>
                         </div>
                         <div id="vaultNotesList"></div>
-                    </div>
-                    
-                    <div id="vaultVoiceTab" class="vault-tab-content" style="display: none;">
-                        <button class="btn" onclick="startVoiceRecording()">🎤 Record Voice Message</button>
-                        <div id="voiceRecordingsList"></div>
-                    </div>
-                    
-                    <div id="vaultPhotosTab" class="vault-tab-content" style="display: none;">
-                        <input type="file" accept="image/*" id="vaultPhoto">
-                        <button class="btn btn-small" onclick="saveVaultPhoto()">Save Photo 🔒</button>
-                        <div id="vaultPhotosGrid"></div>
                     </div>
                     
                     <div id="vaultConfessionsTab" class="vault-tab-content" style="display: none;">
@@ -655,13 +605,11 @@
                         <div class="progress-bar-container">
                             <div class="progress-fill" id="achievementProgress" style="width: 0%"></div>
                         </div>
-                        <p id="achievementCount">0 / 20 Achievements Unlocked</p>
+                        <p id="achievementCount">0 / 10 Achievements Unlocked</p>
                     </div>
                 </div>
                 
-                <div class="achievements-grid" id="achievementsGrid">
-                    <!-- Achievements will be rendered here -->
-                </div>
+                <div class="achievements-grid" id="achievementsGrid"></div>
             </div>
         </div>
 
@@ -712,7 +660,7 @@
             </div>
         </div>
         
-        <!-- MUSIC PLAYER (Shared across pages) -->
+        <!-- MUSIC PLAYER -->
         <div id="musicPlayer" class="music-player-bar" style="display: none;">
             <div class="music-info">
                 <span id="currentSongTitle">No song playing</span>
@@ -731,9 +679,8 @@
         // ==================== APP STATE ====================
         const APP_STATE = {
             user: 'Amina',
-            phone: '0753198752',
             pin: '1234',
-            isLoggedIn: false,
+            isLoggedIn: true,
             vaultUnlocked: false,
             currentPage: 'home',
             currentMood: null,
@@ -746,8 +693,6 @@
         const STORAGE_KEYS = {
             memories: 'amina_memories',
             wishes: 'amina_wishes',
-            stories: 'amina_stories',
-            books: 'amina_books',
             prayers: 'amina_prayers',
             gratitude: 'amina_gratitude',
             reflections: 'amina_reflections',
@@ -768,18 +713,9 @@
             createSparkles();
         });
 
-        async function initializeApp() {
-            // Check if PWA is already installed
-            if (window.matchMedia('(display-mode: standalone)').matches) {
-                console.log('App is running as PWA');
-            }
-            
-            // Check for saved login state
-            const savedLogin = localStorage.getItem('amina_logged_in');
-            if (savedLogin === 'true') {
-                APP_STATE.isLoggedIn = true;
-                showMainApp();
-            }
+        function initializeApp() {
+            // App shows main app directly (no login)
+            showMainApp();
             
             // Register service worker
             if ('serviceWorker' in navigator) {
@@ -793,11 +729,6 @@
                 Notification.requestPermission();
             }
             
-            // Check for biometric support
-            if ('FaceID' in window || (window.PublicKeyCredential && window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)) {
-                document.getElementById('biometricBtn').style.display = 'block';
-            }
-            
             // Initialize data
             initializeData();
             loadAchievements();
@@ -805,22 +736,19 @@
         }
 
         function initializeData() {
-            // Set start date if not set
             if (!localStorage.getItem(STORAGE_KEYS.startDate)) {
                 localStorage.setItem(STORAGE_KEYS.startDate, '2024-01-14');
             }
             
-            // Initialize sample memories
             if (!localStorage.getItem(STORAGE_KEYS.memories)) {
                 const sampleMemories = [
-                    { id: 1, title: 'First Message', emoji: '💌', desc: 'The beginning of something beautiful', date: '2024-01-14' },
-                    { id: 2, title: 'First Call', emoji: '📞', desc: 'Hearing your voice for the first time', date: '2024-01-20' },
-                    { id: 3, title: 'First Meet', emoji: '💑', desc: 'Finally meeting in person', date: '2024-02-14' }
+                    { id: 1, title: 'First Message', emoji: '💌', desc: 'The beginning', date: '2024-01-14' },
+                    { id: 2, title: 'First Call', emoji: '📞', desc: 'Hearing your voice', date: '2024-01-20' },
+                    { id: 3, title: 'First Meet', emoji: '💑', desc: 'Finally meeting', date: '2024-02-14' }
                 ];
                 localStorage.setItem(STORAGE_KEYS.memories, JSON.stringify(sampleMemories));
             }
             
-            // Initialize sample wishes
             if (!localStorage.getItem(STORAGE_KEYS.wishes)) {
                 const sampleWishes = [
                     { id: 1, text: 'Visit Tokyo Together', category: 'travel', status: 'pending' },
@@ -830,123 +758,38 @@
                 localStorage.setItem(STORAGE_KEYS.wishes, JSON.stringify(sampleWishes));
             }
             
-            // Initialize songs
             if (!localStorage.getItem(STORAGE_KEYS.songs)) {
                 const sampleSongs = [
                     { id: 1, title: 'Perfect', artist: 'Ed Sheeran', category: 'romantic' },
-                    { id: 2, title: 'All of Me', artist: 'John Legend', category: 'romantic' },
-                    { id: 3, title: 'What a Beautiful Name', artist: 'Hillsong', category: 'worship' }
+                    { id: 2, title: 'All of Me', artist: 'John Legend', category: 'romantic' }
                 ];
                 localStorage.setItem(STORAGE_KEYS.songs, JSON.stringify(sampleSongs));
             }
         }
 
-        // ==================== LOGIN FUNCTIONS ====================
-        function verifyPIN() {
-            const pin = document.getElementById('pin1').value +
-                       document.getElementById('pin2').value +
-                       document.getElementById('pin3').value +
-                       document.getElementById('pin4').value;
-            
-            if (pin === APP_STATE.pin) {
-                APP_STATE.isLoggedIn = true;
-                localStorage.setItem('amina_logged_in', 'true');
-                showMainApp();
-                showToast('Welcome to Amina Paradise! 💕');
-            } else {
-                showToast('Incorrect PIN. Try again.');
-                document.querySelectorAll('.pin-digit').forEach(input => input.value = '');
-                document.getElementById('pin1').focus();
-            }
-        }
-
-        async function biometricLogin() {
-            if (window.PublicKeyCredential) {
-                try {
-                    const credential = await navigator.credentials.create({
-                        publicKey: {
-                            challenge: new Uint8Array(32),
-                            rp: { name: 'Amina Paradise' },
-                            user: {
-                                id: new Uint8Array([1]),
-                                name: 'Amina',
-                                displayName: 'Amina'
-                            },
-                            pubKeyCredParams: [{ type: 'public-key', alg: -7 }]
-                        }
-                    });
-                    APP_STATE.isLoggedIn = true;
-                    localStorage.setItem('amina_logged_in', 'true');
-                    showMainApp();
-                } catch (error) {
-                    console.log('Biometric login not available:', error);
-                    showToast('Biometric login not available. Use PIN.');
-                }
-            }
-        }
-
-        // PIN input handling
-        document.querySelectorAll('.pin-digit').forEach((input, index) => {
-            input.addEventListener('input', (e) => {
-                if (e.target.value.length === 1 && index < 3) {
-                    document.querySelectorAll('.pin-digit')[index + 1].focus();
-                }
-            });
-            input.addEventListener('keydown', (e) => {
-                if (e.key === 'Backspace' && !e.target.value && index > 0) {
-                    document.querySelectorAll('.pin-digit')[index - 1].focus();
-                }
-            });
-        });
-
         function showMainApp() {
-            document.getElementById('loginScreen').style.display = 'none';
             document.getElementById('mainApp').style.display = 'block';
             loadAllData();
         }
 
         // ==================== NAVIGATION ====================
         function showPage(pageId) {
-            // Hide all pages
-            document.querySelectorAll('.page').forEach(page => {
-                page.classList.remove('active');
-            });
-            
-            // Show selected page
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
-            
-            // Update nav buttons
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
             event.target.classList.add('active');
-            
             APP_STATE.currentPage = pageId;
-            
-            // Load page-specific data
             loadPageData(pageId);
-            
-            // Close mobile menu
             document.querySelector('.nav-menu').classList.remove('active');
         }
 
         function loadPageData(pageId) {
             switch(pageId) {
-                case 'memories':
-                    loadMemories();
-                    break;
-                case 'wishes':
-                    loadWishes();
-                    break;
-                case 'prayer':
-                    loadPrayers();
-                    break;
-                case 'timeline':
-                    loadTimeline();
-                    break;
-                case 'achievements':
-                    loadAchievements();
-                    break;
+                case 'memories': loadMemories(); break;
+                case 'wishes': loadWishes(); break;
+                case 'prayer': loadPrayers(); break;
+                case 'timeline': loadTimeline(); break;
+                case 'achievements': loadAchievements(); break;
             }
         }
 
@@ -959,23 +802,6 @@
             const container = document.getElementById('heartsContainer');
             const hearts = ['❤️', '💕', '💗', '💖', '💓', '💘', '💝'];
             
-            for (let i = 0; i < 25; i++) {
-                setTimeout(() => {
-                    const heart = document.createElement('div');
-                    heart.className = 'heart';
-                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
-                    heart.style.left = Math.random() * 100 + '%';
-                    heart.style.animationDelay = Math.random() * 8 + 's';
-                    heart.style.animationDuration = (6 + Math.random() * 4) + 's';
-                    heart.style.fontSize = (15 + Math.random() * 20) + 'px';
-                    container.appendChild(heart);
-                    
-                    // Remove heart after animation
-                    setTimeout(() => heart.remove(), 12000);
-                }, i * 300);
-            }
-            
-            // Keep creating hearts
             setInterval(() => {
                 if (document.visibilityState === 'visible') {
                     const heart = document.createElement('div');
@@ -986,7 +812,6 @@
                     heart.style.animationDuration = (6 + Math.random() * 4) + 's';
                     heart.style.fontSize = (15 + Math.random() * 20) + 'px';
                     container.appendChild(heart);
-                    
                     setTimeout(() => heart.remove(), 12000);
                 }
             }, 1500);
@@ -994,7 +819,6 @@
 
         function createSparkles() {
             const container = document.getElementById('sparkles');
-            
             for (let i = 0; i < 40; i++) {
                 const sparkle = document.createElement('div');
                 sparkle.className = 'sparkle';
@@ -1025,62 +849,24 @@
             toast.className = 'toast';
             toast.textContent = message;
             container.appendChild(toast);
-            
-            setTimeout(() => {
-                toast.classList.add('show');
-            }, 100);
-            
-            setTimeout(() => {
-                toast.classList.remove('show');
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-
-        // ==================== PWA INSTALL ====================
-        let deferredPrompt;
-        
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            document.getElementById('pwaInstallPrompt').style.display = 'block';
-        });
-
-        function installPWA() {
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                deferredPrompt.userChoice.then(result => {
-                    if (result.outcome === 'accepted') {
-                        showToast('App installed successfully! 💕');
-                    }
-                    deferredPrompt = null;
-                });
-            }
-            dismissPWA();
-        }
-
-        function dismissPWA() {
-            document.getElementById('pwaInstallPrompt').style.display = 'none';
+            setTimeout(() => toast.classList.add('show'), 100);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 3000);
         }
 
         // ==================== CHAT FUNCTIONS ====================
         function sendMessage() {
             const input = document.getElementById('chatInput');
             const message = input.value.trim();
-            
             if (!message) return;
             
             addMessage('user', message);
             input.value = '';
-            
-            // Show typing indicator
             showTyping();
             
-            // Simulate Jofrey response
             setTimeout(() => {
                 hideTyping();
                 const response = generateJofreyResponse(message);
                 addMessage('bot', response);
-                saveConversation(message, response);
             }, 1500 + Math.random() * 1000);
         }
 
@@ -1110,137 +896,65 @@
         function generateJofreyResponse(message) {
             const lowerMessage = message.toLowerCase();
             
-            // Love responses
             if (lowerMessage.includes('love') || lowerMessage.includes('❤️')) {
-                return `I love you too, Amina! 💕 You mean everything to me. Every moment with you is a blessing. You are my sunshine, my inspiration, and my greatest joy. 🌸`;
+                return `I love you too, Amina! 💕 You mean everything to me. 🌸`;
             }
-            
-            // Sad/down responses
-            if (lowerMessage.includes('sad') || lowerMessage.includes('cry') || lowerMessage.includes('miss')) {
-                return `I understand, my love. 💙 It's okay to feel down sometimes. Remember that you're not alone. I'm always here for you. Let me share some comfort: "${getRandomEncouragement()}"`;
+            if (lowerMessage.includes('sad') || lowerMessage.includes('miss')) {
+                return `I'm here for you, Amina. 💙 You're not alone. "${getRandomEncouragement()}"`;
             }
-            
-            // Encouragement
-            if (lowerMessage.includes('encouragement') || lowerMessage.includes('support') || lowerMessage.includes('help')) {
-                return `You are strong, capable, and amazing! ✨ Remember: "The Lord is my strength and my shield; I trust him with all my heart." (Proverbs 3:5) You've got this!`;
+            if (lowerMessage.includes('encouragement')) {
+                return `You are strong and amazing! ✨ "The Lord is my strength and my shield." 🙏`;
             }
-            
-            // Morning/greeting
-            if (lowerMessage.includes('morning') || lowerMessage.includes('hi') || lowerMessage.includes('hello')) {
-                return `Good morning, beautiful Amina! 🌸 How is your day going? I'm here to make it brighter!`;
+            if (lowerMessage.includes('morning') || lowerMessage.includes('hi')) {
+                return `Good morning, beautiful Amina! 🌸 How is your day going?`;
             }
-            
-            // Default response
-            return `I'm always here for you, Amina! 💕 Tell me more about what's on your mind. I'm listening with all my heart.`;
+            return `I'm always here for you, Amina! 💕 Tell me more...`;
         }
 
         function getRandomEncouragement() {
-            const encouragements = [
-                "This too shall pass. You are stronger than you know.",
-                "Every storm runs out of rain. brighter days are coming.",
-                "You are loved beyond measure.",
-                "Your feelings are valid. Take all the time you need.",
-                "I believe in you, always."
-            ];
-            return encouragements[Math.floor(Math.random() * encouragements.length)];
-        }
-
-        function saveConversation(userMsg, botResponse) {
-            const conversations = JSON.parse(localStorage.getItem(STORAGE_KEYS.conversations) || '[]');
-            conversations.push({
-                user: userMsg,
-                bot: botResponse,
-                timestamp: new Date().toISOString()
-            });
-            // Keep only last 100 conversations
-            if (conversations.length > 100) {
-                conversations.shift();
-            }
-            localStorage.setItem(STORAGE_KEYS.conversations, JSON.stringify(conversations));
+            return [
+                "This too shall pass.",
+                "You are stronger than you know.",
+                "Brighter days are coming."
+            ][Math.floor(Math.random() * 3)];
         }
 
         // ==================== MOOD FUNCTIONS ====================
         function selectMood(mood) {
             APP_STATE.currentMood = mood;
-            
             const moodData = {
-                happy: { emoji: '😊', title: 'Happy!', message: 'Your joy lights up the world! Keep smiling! 🌟' },
-                sad: { emoji: '😔', title: 'Feeling Down', message: 'It\'s okay to feel sad sometimes. I\'m here for you. 💙' },
-                tired: { emoji: '😴', title: 'Tired', message: 'Rest is important. Take care of yourself, my love. 🌸' },
-                stressed: { emoji: '😰', title: 'Stressed', message: 'Breathe deeply. You\'ve got this! 🙏' },
-                loved: { emoji: '❤️', title:Feeling Loved', message: 'You ARE loved! So deeply and completely! 💕' },
-                grateful: { emoji: '🙏', title: 'Grateful', message: 'Gratitude brings more joy! You\'re amazing! ✨' }
+                happy: { emoji: '😊', title: 'Happy!', message: 'Your joy lights up the world! 🌟' },
+                sad: { emoji: '😔', title: 'Feeling Down', message: "It's okay. I'm here for you. 💙" },
+                tired: { emoji: '😴', title: 'Tired', message: 'Rest is important. Take care, my love. 🌸' },
+                stressed: { emoji: '😰', title: 'Stressed', message: 'Breathe deeply. You got this! 🙏' },
+                loved: { emoji: '❤️', title: 'Feeling Loved', message: 'You ARE loved! 💕' },
+                grateful: { emoji: '🙏', title: 'Grateful', message: 'Gratitude brings more joy! ✨' }
             };
             
             const data = moodData[mood];
-            
             document.getElementById('moodEmoji').textContent = data.emoji;
             document.getElementById('moodTitle').textContent = data.title;
             document.getElementById('moodMessage').textContent = data.message;
-            
-            // Show suggestions
-            showMoodSuggestions(mood);
-            
             document.getElementById('moodResponse').style.display = 'block';
             
-            // Save mood
-            saveMood(mood);
-        }
-
-        function showMoodSuggestions(mood) {
             const suggestions = {
-                happy: ['Dance to your favorite song! 💃', 'Share your joy with someone! 😊', 'Take a moment to appreciate this feeling! 🌸'],
-                sad: ['Listen to calming music 🎵', 'Write about your feelings 📝', 'Get a hug from someone you love 🤗'],
-                tired: ['Take a short nap 😴', 'Drink some water 💧', 'Do some gentle stretching 🧘'],
-                stressed: ['Practice deep breathing 🧘', 'Take a walk outside 🌳', 'Listen to relaxing music 🎶'],
-                loved: ['Send love to someone else 💕', 'Share your gratitude 🙏', 'Spread the love! 🌟'],
-                grateful: ['Write a gratitude list 📝', 'Share your gratitude with others 💬', 'Celebrate this feeling! 🎉']
+                happy: ['Dance to your favorite song! 💃', 'Share your joy! 😊'],
+                sad: ['Listen to calming music 🎵', 'Write about your feelings 📝'],
+                tired: ['Take a short nap 😴', 'Drink some water 💧'],
+                stressed: ['Deep breathing 🧘', 'Take a walk outside 🌳'],
+                loved: ['Send love to someone 💕', 'Share gratitude 🙏'],
+                grateful: ['Write a gratitude list 📝', 'Celebrate! 🎉']
             };
-            
-            const list = document.getElementById('suggestionList');
-            list.innerHTML = suggestions[mood].map(s => `<p>• ${s}</p>`).join('');
-            
-            // Show music suggestion
+            document.getElementById('suggestionList').innerHTML = suggestions[mood].map(s => `<p>• ${s}</p>`).join('');
             document.getElementById('musicSuggestion').style.display = 'block';
             document.getElementById('verseSuggestion').style.display = 'block';
-            
-            const verses = {
-                happy: { text: '"Rejoice in the Lord always. I will say it again: Rejoice!"', ref: '- Philippians 4:4' },
-                sad: { text: '"The Lord is near to the brokenhearted and saves the crushed in spirit."', ref: '- Psalm 34:18' },
-                tired: { text: '"Come to me, all who labor and are heavy laden, and I will give you rest."', ref: '- Matthew 11:28' },
-                stressed: { text: '"Cast all your anxiety on him because he cares for you."', ref: '- 1 Peter 5:7' },
-                loved: { text: '"We love because he first loved us."', ref: '- 1 John 4:19' },
-                grateful: { text: '"Give thanks in all circumstances; for this is the will of God."', ref: '- 1 Thessalonians 5:18' }
-            };
-            
-            const verse = verses[mood];
-            document.getElementById('verseText').textContent = verse.text;
-            document.getElementById('verseRef').textContent = verse.ref;
         }
 
-        function saveMood(mood) {
-            const moodHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.moodHistory) || '[]');
-            moodHistory.push({
-                mood,
-                timestamp: new Date().toISOString()
-            });
-            localStorage.setItem(STORAGE_KEYS.moodHistory, JSON.stringify(moodHistory));
-            checkMoodAchievements();
-        }
-
-        function playMoodMusic() {
-            showToast('Playing calming music... 🎵');
-            // Implement music player
-        }
+        function playMoodMusic() { showToast('Playing calming music... 🎵'); }
 
         // ==================== MEMORY FUNCTIONS ====================
-        function showAddMemoryForm() {
-            document.getElementById('addMemoryForm').style.display = 'block';
-        }
-
-        function cancelAddMemory() {
-            document.getElementById('addMemoryForm').style.display = 'none';
-        }
+        function showAddMemoryForm() { document.getElementById('addMemoryForm').style.display = 'block'; }
+        function cancelAddMemory() { document.getElementById('addMemoryForm').style.display = 'none'; }
 
         function saveMemory() {
             const title = document.getElementById('memoryTitle').value;
@@ -1248,26 +962,15 @@
             const desc = document.getElementById('memoryDesc').value;
             const date = document.getElementById('memoryDate').value;
             
-            if (!title || !emoji) {
-                showToast('Please fill in title and emoji!');
-                return;
-            }
+            if (!title || !emoji) { showToast('Please fill in title and emoji!'); return; }
             
             const memories = JSON.parse(localStorage.getItem(STORAGE_KEYS.memories) || '[]');
-            memories.unshift({
-                id: Date.now(),
-                title,
-                emoji,
-                desc,
-                date: date || new Date().toISOString().split('T')[0]
-            });
-            
+            memories.unshift({ id: Date.now(), title, emoji, desc, date: date || new Date().toISOString().split('T')[0] });
             localStorage.setItem(STORAGE_KEYS.memories, JSON.stringify(memories));
             
             showToast('Memory saved! 💕');
             cancelAddMemory();
             loadMemories();
-            unlockAchievement('first_memory');
         }
 
         function loadMemories() {
@@ -1281,45 +984,28 @@
             }
             
             document.getElementById('noMemories').style.display = 'none';
-            grid.innerHTML = memories.map(memory => `
-                <div class="memory-card" onclick="viewMemory(${memory.id})">
-                    <div class="memory-image">${memory.emoji}</div>
+            grid.innerHTML = memories.map(m => `
+                <div class="memory-card">
+                    <div class="memory-image">${m.emoji}</div>
                     <div class="memory-content">
-                        <h3>${memory.title}</h3>
-                        <p>${memory.desc || ''}</p>
-                        <p class="memory-date">📅 ${memory.date}</p>
+                        <h3>${m.title}</h3>
+                        <p>${m.desc || ''}</p>
+                        <p class="memory-date">📅 ${m.date}</p>
                     </div>
                 </div>
             `).join('');
         }
 
-        function viewMemory(id) {
-            showToast('Opening memory... 📸');
-        }
-
-        function viewMemoryTimeline() {
-            showPage('timeline');
-        }
+        function viewMemoryTimeline() { showPage('timeline'); }
 
         // ==================== WISHES FUNCTIONS ====================
         function addWish() {
             const text = document.getElementById('wishInput').value;
             const category = document.getElementById('wishCategory').value;
-            
-            if (!text) {
-                showToast('Please write your wish!');
-                return;
-            }
+            if (!text) { showToast('Please write your wish!'); return; }
             
             const wishes = JSON.parse(localStorage.getItem(STORAGE_KEYS.wishes) || '[]');
-            wishes.unshift({
-                id: Date.now(),
-                text,
-                category,
-                status: 'pending',
-                createdAt: new Date().toISOString()
-            });
-            
+            wishes.unshift({ id: Date.now(), text, category, status: 'pending', createdAt: new Date().toISOString() });
             localStorage.setItem(STORAGE_KEYS.wishes, JSON.stringify(wishes));
             
             showToast('Wish added! ✨');
@@ -1329,18 +1015,14 @@
 
         function loadWishes(filter = 'all') {
             let wishes = JSON.parse(localStorage.getItem(STORAGE_KEYS.wishes) || '[]');
+            if (filter === 'pending') wishes = wishes.filter(w => w.status === 'pending');
+            else if (filter === 'completed') wishes = wishes.filter(w => w.status === 'completed');
             
-            if (filter === 'pending') {
-                wishes = wishes.filter(w => w.status === 'pending');
-            } else if (filter === 'completed') {
-                wishes = wishes.filter(w => w.status === 'completed');
-            }
-            
-            const container = document.getElementById('wishesList');
-            container.innerHTML = wishes.map(wish => `
+            const icons = { travel: '✈️', goals: '🎯', relationship: '💑', faith: '🙏', health: '🏃‍♀️', career: '💼', other: '⭐' };
+            document.getElementById('wishesList').innerHTML = wishes.map(wish => `
                 <div class="wish-item ${wish.status}">
                     <div>
-                        <h3>${getCategoryIcon(wish.category)} ${wish.text}</h3>
+                        <h3>${icons[wish.category] || '⭐'} ${wish.text}</h3>
                         <span class="wish-status ${wish.status}" onclick="toggleWishStatus(${wish.id})">
                             ${wish.status === 'pending' ? '○ Pending' : '✓ Completed'}
                         </span>
@@ -1357,45 +1039,23 @@
         }
 
         function toggleWishStatus(id) {
-            let wishes = JSON.parse(localStorage.getItem(STORAGE_KEYS.wishes) || '[]');
+            const wishes = JSON.parse(localStorage.getItem(STORAGE_KEYS.wishes) || '[]');
             const wish = wishes.find(w => w.id === id);
-            if (wish) {
-                wish.status = wish.status === 'pending' ? 'completed' : 'pending';
-                localStorage.setItem(STORAGE_KEYS.wishes, JSON.stringify(wishes));
-                loadWishes();
-                if (wish.status === 'completed') {
-                    unlockAchievement('first_wish');
-                }
-            }
+            if (wish) { wish.status = wish.status === 'pending' ? 'completed' : 'pending'; localStorage.setItem(STORAGE_KEYS.wishes, JSON.stringify(wishes)); loadWishes(); }
         }
 
         function deleteWish(id) {
             if (confirm('Delete this wish?')) {
-                let wishes = JSON.parse(localStorage.getItem(STORAGE_KEYS.wishes) || '[]');
-                wishes = wishes.filter(w => w.id !== id);
+                const wishes = JSON.parse(localStorage.getItem(STORAGE_KEYS.wishes) || '[]').filter(w => w.id !== id);
                 localStorage.setItem(STORAGE_KEYS.wishes, JSON.stringify(wishes));
                 loadWishes();
             }
-        }
-
-        function getCategoryIcon(category) {
-            const icons = {
-                travel: '✈️',
-                goals: '🎯',
-                relationship: '💑',
-                faith: '🙏',
-                health: '🏃‍♀️',
-                career: '💼',
-                other: '⭐'
-            };
-            return icons[category] || '⭐';
         }
 
         // ==================== PRAYER FUNCTIONS ====================
         function showPrayerTab(tab) {
             document.querySelectorAll('.prayer-tab-content').forEach(t => t.style.display = 'none');
             document.querySelectorAll('.prayer-tabs .tab-btn').forEach(b => b.classList.remove('active'));
-            
             document.getElementById(tab + 'Tab').style.display = 'block';
             event.target.classList.add('active');
         }
@@ -1403,13 +1063,8 @@
         function savePrayer() {
             const prayer = document.getElementById('prayerInput').value;
             if (!prayer) return;
-            
             const prayers = JSON.parse(localStorage.getItem(STORAGE_KEYS.prayers) || '[]');
-            prayers.unshift({
-                text: prayer,
-                timestamp: new Date().toISOString()
-            });
-            
+            prayers.unshift({ text: prayer, timestamp: new Date().toISOString() });
             localStorage.setItem(STORAGE_KEYS.prayers, JSON.stringify(prayers));
             showToast('Prayer sent! 🙏');
             document.getElementById('prayerInput').value = '';
@@ -1418,25 +1073,16 @@
 
         function loadPrayers() {
             const prayers = JSON.parse(localStorage.getItem(STORAGE_KEYS.prayers) || '[]');
-            const container = document.getElementById('prayersList');
-            container.innerHTML = prayers.map((p, i) => `
-                <div class="prayer-item">
-                    <p>${p.text}</p>
-                    <small>${formatDate(p.timestamp)}</small>
-                </div>
+            document.getElementById('prayersList').innerHTML = prayers.map(p => `
+                <div class="prayer-item"><p>${p.text}</p><small>${formatDate(p.timestamp)}</small></div>
             `).join('') || '<p style="color: #ffd1dc;">No prayers yet. Write your first prayer! 🙏</p>';
         }
 
         function saveGratitudeEntry() {
             const entry = document.getElementById('gratitudeEntry').value;
             if (!entry) return;
-            
             const gratitude = JSON.parse(localStorage.getItem(STORAGE_KEYS.gratitude) || '[]');
-            gratitude.unshift({
-                text: entry,
-                timestamp: new Date().toISOString()
-            });
-            
+            gratitude.unshift({ text: entry, timestamp: new Date().toISOString() });
             localStorage.setItem(STORAGE_KEYS.gratitude, JSON.stringify(gratitude));
             showToast('Gratitude saved! 💕');
             document.getElementById('gratitudeEntry').value = '';
@@ -1445,52 +1091,26 @@
 
         function loadGratitude() {
             const gratitude = JSON.parse(localStorage.getItem(STORAGE_KEYS.gratitude) || '[]');
-            const container = document.getElementById('gratitudeList');
-            container.innerHTML = gratitude.map((g, i) => `
-                <div class="gratitude-item">
-                    <p>${g.text}</p>
-                    <small>${formatDate(g.timestamp)}</small>
-                </div>
-            `).join('') || '<p style="color: #ffd1dc;">No gratitude entries yet!</p>';
+            document.getElementById('gratitudeList').innerHTML = gratitude.map(g => `
+                <div class="gratitude-item"><p>${g.text}</p><small>${formatDate(g.timestamp)}</small></div>
+            `).join('') || '';
         }
 
         function saveReflection() {
             const reflection = document.getElementById('reflectionInput').value;
             if (!reflection) return;
-            
             const reflections = JSON.parse(localStorage.getItem(STORAGE_KEYS.reflections) || '[]');
-            reflections.unshift({
-                text: reflection,
-                timestamp: new Date().toISOString()
-            });
-            
+            reflections.unshift({ text: reflection, timestamp: new Date().toISOString() });
             localStorage.setItem(STORAGE_KEYS.reflections, JSON.stringify(reflections));
             showToast('Reflection saved! 🌟');
             document.getElementById('reflectionInput').value = '';
-            loadReflections();
-        }
-
-        function loadReflections() {
-            const reflections = JSON.parse(localStorage.getItem(STORAGE_KEYS.reflections) || '[]');
-            const container = document.getElementById('reflectionsList');
-            container.innerHTML = reflections.map((r, i) => `
-                <div class="reflection-item">
-                    <p>${r.text}</p>
-                    <small>${formatDate(r.timestamp)}</small>
-                </div>
-            `).join('') || '<p style="color: #ffd1dc;">No reflections yet!</p>';
         }
 
         // ==================== TIMELINE FUNCTIONS ====================
         function loadTimeline() {
             const memories = JSON.parse(localStorage.getItem(STORAGE_KEYS.memories) || '[]');
-            const startDate = localStorage.getItem(STORAGE_KEYS.startDate);
-            
-            // Sort memories by date
             memories.sort((a, b) => new Date(a.date) - new Date(b.date));
-            
-            const container = document.getElementById('timelineContainer');
-            container.innerHTML = memories.map((m, index) => `
+            document.getElementById('timelineContainer').innerHTML = memories.map((m, index) => `
                 <div class="timeline-item ${index % 2 === 0 ? 'left' : 'right'}">
                     <div class="timeline-content">
                         <div class="timeline-emoji">${m.emoji}</div>
@@ -1502,11 +1122,11 @@
             `).join('');
         }
 
-        // ==================== ACHIEVEMENTS FUNCTIONS ====================
+        // ==================== ACHIEVEMENTS F===================
         const achievementsList = [
             { id: 'first_memory', name: '📸 First Memory', description: 'Save your first memory' },
             { id: 'first_wish', name: '✨ First Wish', description: 'Add your first wish' },
-            { id: 'week_streak', name: '🔥 7 Day Streak', description: 'Use the app for 7 days in a row' },
+            { id: 'week_streak', name: '🔥 7 Day Streak', description: 'Use the app for 7 days' },
             { id: 'mood_tracker', name: '😊 Mood Tracker', description: 'Log your mood 10 times' },
             { id: 'prayer_warrior', name: '🙏 Prayer Warrior', description: 'Write 5 prayers' },
             { id: 'grateful_heart', name: '💖 Grateful Heart', description: 'Write 5 gratitude entries' },
@@ -1518,21 +1138,18 @@
 
         function loadAchievements() {
             const unlocked = JSON.parse(localStorage.getItem(STORAGE_KEYS.achievements) || '[]');
-            const container = document.getElementById('achievementsGrid');
-            
-            container.innerHTML = achievementsList.map(ach => {
+            document.getElementById('achievementsGrid').innerHTML = achievementsList.map(ach => {
                 const isUnlocked = unlocked.includes(ach.id);
                 return `
                     <div class="achievement-card ${isUnlocked ? 'unlocked' : 'locked'}">
                         <div class="achievement-icon">${isUnlocked ? ach.name.split(' ')[0] : '🔒'}</div>
                         <h3>${isUnlocked ? ach.name : 'Locked'}</h3>
                         <p>${ach.description}</p>
-                        ${isUnlocked ? '<span class="unlocked-badge">✓ Unlocked</span>' : ''}
+                        ${isUnlocked ? '<span class="unlocked-badge">✓</span>' : ''}
                     </div>
                 `;
             }).join('');
-            
-            document.getElementById('achievementCount').textContent = `${unlocked.length} / ${achievementsList.length} Achievements Unlocked`;
+            document.getElementById('achievementCount').textContent = `${unlocked.length} / ${achievementsList.length} Achievements`;
             document.getElementById('achievementProgress').style.width = `${(unlocked.length / achievementsList.length) * 100}%`;
         }
 
@@ -1541,15 +1158,8 @@
             if (!unlocked.includes(id)) {
                 unlocked.push(id);
                 localStorage.setItem(STORAGE_KEYS.achievements, JSON.stringify(unlocked));
-                showToast(`Achievement Unlocked! 🏆 ${achievementsList.find(a => a.id === id)?.name}`);
+                showToast(`Achievement Unlocked! 🏆`);
                 loadAchievements();
-            }
-        }
-
-        function checkMoodAchievements() {
-            const moodHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.moodHistory) || '[]');
-            if (moodHistory.length >= 10) {
-                unlockAchievement('mood_tracker');
             }
         }
 
@@ -1576,7 +1186,6 @@
         function showVaultTab(tab) {
             document.querySelectorAll('.vault-tab-content').forEach(t => t.style.display = 'none');
             document.querySelectorAll('.vault-tab').forEach(b => b.classList.remove('active'));
-            
             document.getElementById('vault' + tab.charAt(0).toUpperCase() + tab.slice(1) + 'Tab').style.display = 'block';
             event.target.classList.add('active');
         }
@@ -1584,13 +1193,8 @@
         function saveVaultNote() {
             const note = document.getElementById('vaultNote').value;
             if (!note) return;
-            
             const notes = JSON.parse(localStorage.getItem(STORAGE_KEYS.vaultNotes) || '[]');
-            notes.unshift({
-                text: note,
-                timestamp: new Date().toISOString()
-            });
-            
+            notes.unshift({ text: note, timestamp: new Date().toISOString() });
             localStorage.setItem(STORAGE_KEYS.vaultNotes, JSON.stringify(notes));
             showToast('Note saved! 🔒');
             document.getElementById('vaultNote').value = '';
@@ -1599,60 +1203,29 @@
         function saveConfession() {
             const confession = document.getElementById('confessionInput').value;
             if (!confession) return;
-            
             const confessions = JSON.parse(localStorage.getItem(STORAGE_KEYS.vaultConfessions) || '[]');
-            confessions.unshift({
-                text: confession,
-                timestamp: new Date().toISOString()
-            });
-            
+            confessions.unshift({ text: confession, timestamp: new Date().toISOString() });
             localStorage.setItem(STORAGE_KEYS.vaultConfessions, JSON.stringify(confessions));
             showToast('Confession saved! 💕');
             document.getElementById('confessionInput').value = '';
         }
 
         // ==================== SELF-CARE FUNCTIONS ====================
-        const affirmations = [
-            "You are beautiful",
-            "You matter",
-            "You are enough",
-            "You are loved",
-            "You are strong",
-            "You are capable",
-            "You are smart",
-            "You are kind",
-            "You are unique",
-            "You are amazing"
-        ];
-
+        const affirmations = ["You are beautiful", "You matter", "You are enough", "You are loved", "You are strong", "You are capable"];
         function newAffirmation() {
-            const affirmation = affirmations[Math.floor(Math.random() * affirmations.length)];
-            document.querySelector('.affirmation-display p').textContent = `"${affirmation}"`;
+            document.querySelector('.affirmation-display p').textContent = `"${affirmations[Math.floor(Math.random() * affirmations.length)]}"`;
         }
-
-        function showAffirmation(text) {
-            document.querySelector('.affirmation-display p').textContent = `"${text}"`;
-        }
+        function showAffirmation(text) { document.querySelector('.affirmation-display p').textContent = `"${text}"`; }
 
         function newBeautyTip() {
-            const tips = [
-                "Stay hydrated for glowing skin! 💧",
-                "Get 7-9 hours of sleep for radiant skin 😴",
-                "Eat fruits and vegetables for natural glow 🍎",
-                "Use sunscreen daily to protect your skin ☀️",
-                "Take breaks from screens to rest your eyes 👀"
-            ];
-            const tip = tips[Math.floor(Math.random() * tips.length)];
-            document.querySelector('.beauty-tip p').textContent = tip;
+            const tips = ["Stay hydrated for glowing skin! 💧", "Get 7-9 hours of sleep 😴", "Eat fruits and vegetables 🍎", "Use sunscreen daily ☀️"];
+            document.querySelector('.beauty-tip p').textContent = tips[Math.floor(Math.random() * tips.length)];
         }
 
         const lifestyleChecks = { water: false, food: false, rest: false, faith: false };
-
         function toggleLifestyle(item) {
             lifestyleChecks[item] = !lifestyleChecks[item];
             document.getElementById(item + 'Check').textContent = lifestyleChecks[item] ? '✓' : '○';
-            
-            // Save to localStorage
             localStorage.setItem(STORAGE_KEYS.lifestyle, JSON.stringify(lifestyleChecks));
         }
 
@@ -1662,104 +1235,64 @@
                 "You are not alone. I'm here for you. 💙",
                 "This feeling will pass. You are stronger than you know. ✨",
                 "Take a deep breath. You've got this. 🌸",
-                "You are loved beyond measure. 💕",
-                "It's okay to not be okay. I'm here. 🤗"
+                "You are loved beyond measure. 💕"
             ];
-            
             document.getElementById('emergencyMessage').textContent = messages[Math.floor(Math.random() * messages.length)];
             document.getElementById('emergencyResponse').style.display = 'block';
         }
 
-        function emergencyMusic() {
-            showToast('Playing calming music... 🎵');
-            showPage('music');
-        }
-
+        function emergencyMusic() { showToast('Playing calming music... 🎵'); }
         function emergencyPrayer() {
-            document.getElementById('emergencyMessage').textContent = '"The Lord is my shepherd; I shall not want. He makes me lie down in green pastures..." - Psalm 23:1-2';
+            document.getElementById('emergencyMessage').textContent = '"The Lord is my shepherd; I shall not want..." - Psalm 23:1-2';
             document.getElementById('emergencyVerse').style.display = 'block';
             document.getElementById('emergencyResponse').style.display = 'block';
         }
-
-        function openEmergencyChat() {
-            showPage('chat');
-            document.getElementById('chatInput').value = 'I need someone to talk to...';
-        }
-
+        function openEmergencyChat() { showPage('chat'); }
         function newEmergencyQuote() {
-            const quotes = [
-                "This too shall pass. You are stronger than you know.",
-                "Every storm runs out of rain. Brighter days are coming.",
-                "You are loved beyond measure.",
-                "Your feelings are valid. Take all the time you need.",
-                "I believe in you, always."
-            ];
+            const quotes = ["This too shall pass.", "You are stronger than you know.", "Brighter days are coming."];
             document.getElementById('emergencyQuote').textContent = `"${quotes[Math.floor(Math.random() * quotes.length)]}"`;
         }
 
         // ==================== MORNING/NIGHT FUNCTIONS ====================
         function showTimePeriod(period) {
             APP_STATE.currentTimePeriod = period;
-            
             document.querySelectorAll('.time-btn').forEach(btn => btn.classList.remove('active'));
             event.target.classList.add('active');
-            
             document.getElementById('morningContent').style.display = period === 'morning' ? 'block' : 'none';
             document.getElementById('nightContent').style.display = period === 'night' ? 'block' : 'none';
         }
 
         function saveGratitude() {
             const gratitude = document.getElementById('gratitudeInput').value;
-            if (gratitude) {
-                showToast('Gratitude saved! 💕');
-                document.getElementById('gratitudeInput').value = '';
-            }
+            if (gratitude) { showToast('Gratitude saved! 💕'); document.getElementById('gratitudeInput').value = ''; }
         }
 
         function triggerSurprise() {
             const surprises = [
-                { emoji: '💌', message: 'A love note: "You are my sunshine on cloudy days! ☀️❤️"' },
-                { emoji: '📸', message: 'A memory photo: Our first meeting 💑' },
-                { emoji: '🌸', message: 'A beautiful thought: You make the world brighter just by being in it! ✨' },
+                { emoji: '💌', message: 'A love note: "You are my sunshine! ☀️❤️"' },
+                { emoji: '🌸', message: 'A beautiful thought: You make the world brighter! ✨' },
                 { emoji: '✝️', message: 'Bible verse: "I have loved you with an everlasting love..." - Jeremiah 31:3' },
                 { emoji: '💕', message: 'I love you more than words can express! ❤️' }
             ];
-            
             const surprise = surprises[Math.floor(Math.random() * surprises.length)];
-            document.getElementById('surpriseContent').innerHTML = `
-                <div style="text-align: center;">
-                    <div style="font-size: 3rem;">${surprise.emoji}</div>
-                    <p>${surprise.message}</p>
-                </div>
-            `;
+            document.getElementById('surpriseContent').innerHTML = `<div style="text-align: center;"><div style="font-size: 3rem;">${surprise.emoji}</div><p>${surprise.message}</p></div>`;
         }
 
         // ==================== BIBLE FUNCTIONS ====================
         function newDailyVerse() {
             const verses = [
-                { text: '"For God so loved the world that he gave his one and only Son..."', ref: '- John 3:16' },
+                { text: '"For God so loved the world..."', ref: '- John 3:16' },
                 { text: '"Love is patient, love is kind..."', ref: '- 1 Corinthians 13:4-7' },
-                { text: '"The Lord bless you and keep you..."', ref: '- Numbers 6:24-25' },
-                { text: '"I have loved you with an everlasting love..."', ref: '- Jeremiah 31:3' },
-                { text: '"Place me like a seal over your heart..."', ref: '- Song of Solomon 8:6' }
+                { text: '"The Lord bless you and keep you..."', ref: '- Numbers 6:24-25' }
             ];
-            
             const verse = verses[Math.floor(Math.random() * verses.length)];
             document.getElementById('dailyBibleVerse').textContent = verse.text;
             document.getElementById('dailyBibleRef').textContent = verse.ref;
         }
 
-        function showVerse(reference) {
-            showToast(`Showing ${reference} ✝️`);
-        }
-
+        function showVerse(ref) { showToast(`Showing ${ref} ✝️`); }
         function newFaithEncouragement() {
-            const encouragements = [
-                '"Trust in the Lord with all your heart..." - Proverbs 3:5',
-                '"The Lord is near to the brokenhearted..." - Psalm 34:18',
-                '"I can do all things through Christ..." - Philippians 4:13',
-                '"Be strong and courageous..." - Deuteronomy 31:6'
-            ];
+            const encouragements = ['"Trust in the Lord..." - Proverbs 3:5', '"The Lord is near..." - Psalm 34:18'];
             document.getElementById('faithEncouragement').textContent = encouragements[Math.floor(Math.random() * encouragements.length)];
         }
 
@@ -1770,29 +1303,10 @@
                 const days = Math.floor((new Date() - new Date(startDate)) / (1000 * 60 * 60 * 24));
                 document.getElementById('daysTogether').textContent = days;
             }
-            
             const memories = JSON.parse(localStorage.getItem(STORAGE_KEYS.memories) || '[]');
             document.getElementById('memoriesCount').textContent = memories.length;
-            
             const conversations = JSON.parse(localStorage.getItem(STORAGE_KEYS.conversations) || '[]');
             document.getElementById('messagesExchanged').textContent = conversations.length;
-            
-            // Calculate streak
-            const streak = calculateStreak();
-            document.getElementById('streakDays').textContent = streak;
-        }
-
-        function calculateStreak() {
-            // Simple streak calculation based on login
-            const today = new Date().toDateString();
-            const lastLogin = localStorage.getItem('amina_last_login');
-            
-            if (lastLogin !== today) {
-                localStorage.setItem('amina_last_login', today);
-            }
-            
-            // For now, return 0 - implement proper streak logic
-            return 0;
         }
 
         // ==================== MUSIC PLAYER ====================
@@ -1800,68 +1314,42 @@
             APP_STATE.musicPlaying = !APP_STATE.musicPlaying;
             showToast(APP_STATE.musicPlaying ? 'Music playing... 🎵' : 'Music paused');
         }
-
-        function closeMusic() {
-            document.getElementById('musicPlayer').style.display = 'none';
-        }
+        function closeMusic() { document.getElementById('musicPlayer').style.display = 'none'; }
 
         // ==================== UTILITY FUNCTIONS ====================
         function formatDate(timestamp) {
-            return new Date(timestamp).toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'short',
-                day: 'numeric'
-            });
+            return new Date(timestamp).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
         }
 
-        // Make functions globally available
-        window.showPage = showPage;
-        window.sendMessage = sendMessage;
-        window.quickReply = quickReply;
-        window.selectMood = selectMood;
-        window.saveMemory = saveMemory;
-        window.cancelAddMemory = cancelAddMemory;
-        window.viewMemory = viewMemory;
-        window.viewMemoryTimeline = viewMemoryTimeline;
-        window.addWish = addWish;
-        window.loadWishes = loadWishes;
-        window.filterWishes = filterWishes;
-        window.toggleWishStatus = toggleWishStatus;
-        window.deleteWish = deleteWish;
-        window.showPrayerTab = showPrayerTab;
-        window.savePrayer = savePrayer;
-        window.saveGratitudeEntry = saveGratitudeEntry;
-        window.saveReflection = saveReflection;
-        window.loadTimeline = loadTimeline;
-        window.unlockAchievement = unlockAchievement;
-        window.unlockVault = unlockVault;
-        window.lockVault = lockVault;
-        window.showVaultTab = showVaultTab;
-        window.saveVaultNote = saveVaultNote;
-        window.saveConfession = saveConfession;
-        window.newAffirmation = newAffirmation;
-        window.showAffirmation = showAffirmation;
-        window.newBeautyTip = newBeautyTip;
-        window.toggleLifestyle = toggleLifestyle;
-        window.emergencyComfort = emergencyComfort;
-        window.emergencyMusic = emergencyMusic;
-        window.emergencyPrayer = emergencyPrayer;
-        window.openEmergencyChat = openEmergencyChat;
-        window.newEmergencyQuote = newEmergencyQuote;
-        window.showTimePeriod = showTimePeriod;
-        window.saveGratitude = saveGratitude;
-        window.triggerSurprise = triggerSurprise;
-        window.newDailyVerse = newDailyVerse;
-        window.showVerse = showVerse;
-        window.newFaithEncouragement = newFaithEncouragement;
-        window.playMoodMusic = playMoodMusic;
-        window.verifyPIN = verifyPIN;
-        window.biometricLogin = biometricLogin;
-        window.installPWA = installPWA;
-        window.dismissPWA = dismissPWA;
-        window.toggleMobileMenu = toggleMobileMenu;
-        window.toggleMusic = toggleMusic;
-        window.closeMusic = closeMusic;
+        // ==================== PWA INSTALL ====================
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('pwaInstallPrompt').style.display = 'block';
+        });
+
+        function installPWA() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(result => {
+                    if (result.outcome === 'accepted') showToast('App installed! 💕');
+                    deferredPrompt = null;
+                });
+            }
+            dismissPWA();
+        }
+
+        function dismissPWA() { document.getElementById('pwaInstallPrompt').style.display = 'none'; }
+
+        // ==================== FAVORITES ====================
+        function editFavorite(type) {
+            const newValue = prompt('Enter new value:');
+            if (newValue) {
+                document.getElementById('favorite' + type.charAt(0).toUpperCase() + type.slice(1)).textContent = newValue;
+                showToast('Favorite updated! 💕');
+            }
+        }
     </script>
 </body>
 </html>
